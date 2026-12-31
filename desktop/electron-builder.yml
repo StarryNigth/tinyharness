@@ -1,0 +1,33 @@
+appId: com.tinycoder.desktop
+productName: TinyCoder
+copyright: Copyright © 2026 TinyCoder
+directories:
+  output: release
+  buildResources: build
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+files:
+  - dist-electron/**/*
+  - dist/renderer/**/*
+  - resources/logo.svg
+  - resources/icon.ico
+  - resources/tray.ico
+  - package.json
+extraResources:
+  - from: resources/host
+    to: host
+    filter:
+      - "**/*"
+npmRebuild: false
+win:
+  target:
+    - nsis
+  icon: build/icon.ico
+  artifactName: TinyCoder-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TinyCoder
